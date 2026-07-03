@@ -1,0 +1,26 @@
+function_groups:
+  student_tools:
+    _type: mcp_client
+    server:
+      transport: streamable-http
+      url: "http://localhost:9000/mcp"
+
+functions:
+  hitl_approval_tool:
+    _type: hitl_approval_tool
+    prompt: |
+      Student deletion requested.
+
+llms:
+  nim_llm:
+    _type: nim
+    model_name: meta/llama-3.1-70b-instruct
+    temperature: 0.0
+
+workflow:
+  _type: react_agent
+  llm_name: nim_llm
+  tool_names:
+    - student_tools
+  verbose: true
+
